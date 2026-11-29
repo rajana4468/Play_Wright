@@ -1,0 +1,58 @@
+{
+  "cookies": [],
+  "origins": [
+    {
+      "origin": "https://www.apbocw.com",
+      "localStorage": [
+        {
+          "name": "lang",
+          "value": "en"
+        },
+        {
+          "name": "name",
+          "value": "Rajana sai krishna"
+        },
+        {
+          "name": "server_key",
+          "value": "e098fc9bfd23616943029799fded4dcc"
+        },
+        {
+          "name": "server_domain:srigajanane-slatesprivatelimitedvanipamulapatitvb",
+          "value": "edmingle.com"
+        },
+        {
+          "name": "curr_org_id",
+          "value": "12494"
+        },
+        {
+          "name": "apikey",
+          "value": "69b7db498ddb3a114aca8aa9f9d66cce"
+        },
+        {
+          "name": "webapp_current_org_id",
+          "value": "12494"
+        },
+        {
+          "name": "role",
+          "value": ""
+        },
+        {
+          "name": "username",
+          "value": "Rajana4814663"
+        },
+        {
+          "name": "guest_user_id",
+          "value": "9961_1795972766"
+        },
+        {
+          "name": "sessionInfo",
+          "value": "{\"sessionId\":\"6b0c5ea23276a11048cae690\",\"endTime\":1795979970}"
+        },
+        {
+          "name": "language",
+          "value": "en"
+        }
+      ]
+    }
+  ]
+}
