@@ -1,10 +1,13 @@
 const {test, request, expect} = require('@playwright/test')
 const loginpayload = {userEmail: "agarwal@example.com", userPassword: "Rahul@123"}
+const orderPayload = {orders: [{country: "Cuba", productOrderedId: "6960ea76c941646b7a8b3dd5"}]}
 let token
+let API_OrderId
 
 
 test.beforeAll(async ()=>{
 
+    //login API
     const apicontext = await request.newContext()
     const loginResponse = await apicontext.post('https://rahulshettyacademy.com/api/ecom/auth/login',
         {
@@ -15,6 +18,21 @@ test.beforeAll(async ()=>{
     const loginResponseJson = await loginResponse.json()
     token = loginResponseJson.token
     console.log(token)
+
+    //Create Order API
+    const order_Response = await apicontext.post("https://rahulshettyacademy.com/api/ecom/order/create-order",
+    {
+        data: orderPayload,
+        headers:{
+            'Authorization': token,
+            'Content-Type' : 'application/json'
+        }
+    })
+
+    const order_ResponseJson = await order_Response.json()
+
+    API_OrderId = order_ResponseJson.orders[0]
+
 })
 
 
@@ -28,43 +46,6 @@ test('API testing', async function({browser}){
 
     await page.goto("https://rahulshettyacademy.com/client/#/auth/login")
 
-    const title = await page.title()
-    console.log(title)
-    await page.locator(".card-body b").first().waitFor()
-    const titles = await page.locator(".card-body b").allTextContents()
-    // console.log(titles)
-    const card_arr = page.locator(".card-body")
-    const countt = await card_arr.count()
-    console.log(countt)
-    for(let i=0; i<countt; i++){
-        if(await card_arr.nth(i).locator("b").textContent() === "ADIDAS ORIGINAL"){
-            await card_arr.nth(i).locator("text= Add To Cart").click()
-            break
-        }
-    }
-    await page.locator("[routerlink='/dashboard/cart']").click()
-    await page.locator("div li").first().waitFor()
-    const bool = await page.locator("h3:has-text('ADIDAS ORIGINAL')").isVisible()
-    expect(bool).toBeTruthy()
-    await page.locator("text=Checkout").click()
-    await page.locator("[placeholder='Select Country']").pressSequentially("Ind")
-    const dropdown = page.locator(".ta-results")
-    await dropdown.waitFor()
-    const options_countt = await dropdown.locator("button").count()
-    for(let i=0; i<options_countt; i++){
-        const textt = await dropdown.locator("button").nth(i).textContent()
-        // console.log(textt)
-        if (textt === " India"){
-            await dropdown.locator("button").nth(i).click()
-            break
-        }
-    }
-    // await page.pause()
-    await expect(page.locator(".user__name [type='text']").first()).toHaveText("agarwal@example.com")
-    await page.locator(".btnn").click()
-    await expect(page.locator(".hero-primary")).toHaveText(" Thankyou for the order. ")
-    const order_id = await page.locator(".em-spacer-1 .ng-star-inserted").textContent()
-    console.log(order_id)
     await page.locator(".btn-custom").nth(1).click()
 
     // const orderrow = await page.locator("tr").filter({hasText: ex_order})
@@ -72,10 +53,10 @@ test('API testing', async function({browser}){
     await page.locator("tbody").waitFor()
     const rows = await page.locator("tbody tr")
     console.log(await rows.count())
-    console.log(order_id);
+    console.log(API_OrderId);
     for(let i=0; i< await rows.count(); i++){
         const ids = await rows.nth(i).locator("th").textContent()
-        if (order_id.includes(ids)){
+        if (API_OrderId.includes(ids)){
             await rows.nth(i).locator("button").first().click()
             break
         }
