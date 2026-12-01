@@ -449,10 +449,9 @@ test('check API response', async ({ request }) => {
 
 These three terms are important in Playwright.
 
--   **Browser:** The browser instance, such as Chromium, Firefox, or
-    WebKit.
+-   **Browser:** A Browser is the actual web browser application like Chrome, Edge, Firefox, or Safari.
 -   **Browser context:** An isolated browser session. Contexts have
-    separate cookies and storage.
+    separate cookies and storage. Each context has: Its own cookies, Its own local storage, Its own session
 -   **Page:** A tab or popup inside a browser context.
 
 Typical relationship:
