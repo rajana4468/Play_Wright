@@ -3,13 +3,20 @@
   "version": "1.0.0",
   "description": "",
   "main": "index.js",
-  "scripts": {},
+  "scripts": {
+    "regression": "npx playwright test rahul_clientPageCP.spec.js"
+  },
   "keywords": [],
   "author": "",
   "license": "ISC",
   "type": "commonjs",
   "devDependencies": {
+    "@azure/identity": "^4.14.1",
+    "@azure/playwright": "^1.1.6",
     "@playwright/test": "^1.64.1",
     "@types/node": "^26.6.5"
+  },
+  "dependencies": {
+    "@cucumber/cucumber": "^13.3.0"
   }
 }

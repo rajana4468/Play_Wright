@@ -2,7 +2,7 @@ const {test, expect} = require('@playwright/test');
 const { request } = require('node:http');
 // const { compressBrotli } = require('node:zlib/iter');
 
-test.only('First Playwright test', async function({browser})
+test('First Playwright test', async function({browser})
 {
     //Playwright code;
 

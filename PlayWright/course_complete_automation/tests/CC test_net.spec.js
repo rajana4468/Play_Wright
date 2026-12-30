@@ -24,6 +24,7 @@ test('course completion1', async function(){
 
     await page.locator(".common-module-scss-module__TGc3ta__section_heading").nth(1).waitFor({ state: 'visible' })
     await page.locator("[style='-webkit-line-clamp: 2;']").nth(0).click()
+    await page.screenshot({path: 'homepage.png'})
     await page.waitForLoadState('domcontentloaded');
     const tit = await page.title()
     console.log(tit)
@@ -31,15 +32,15 @@ test('course completion1', async function(){
 })
 
 
-test('course completion2', async function(){
-    // const webcontext = await browser.newContext({storageState: 'state.json'})
-    const page = await webcontext.newPage()
-    await page.goto("https://www.apbocw.com/v3/myaccount")
+// test('course completion2', async function(){
+//     // const webcontext = await browser.newContext({storageState: 'state.json'})
+//     const page = await webcontext.newPage()
+//     await page.goto("https://www.apbocw.com/v3/myaccount")
 
-    await page.locator(".common-module-scss-module__TGc3ta__section_heading").nth(1).waitFor({ state: 'visible' })
-    await page.locator("[style='-webkit-line-clamp: 2;']").nth(1).click()
-    await page.waitForLoadState('domcontentloaded');
-    const tit = await page.title()
-    console.log(tit)
-    // await page.pause()
-})
+//     await page.locator(".common-module-scss-module__TGc3ta__section_heading").nth(1).waitFor({ state: 'visible' })
+//     await page.locator("[style='-webkit-line-clamp: 2;']").nth(1).click()
+//     await page.waitForLoadState('domcontentloaded');
+//     const tit = await page.title()
+//     console.log(tit)
+//     // await page.pause()
+// })

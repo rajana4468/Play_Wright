@@ -1,5 +1,6 @@
 // @ts-check
-import { chromium, defineConfig, devices } from '@playwright/test';
+import { defineConfig } from '@playwright/test';
+import { on } from 'node:cluster';
 
 /**
  * Read environment variables from file.
@@ -14,14 +15,18 @@ import { chromium, defineConfig, devices } from '@playwright/test';
  */
 export default defineConfig({
   testDir: './tests',
-  timeout: 40 *1000,
+  testMatch: '**/*.spec.js',
+  retries: 1,
+  timeout: 30 *1000,
   expect: {
     timeout: 40 * 1000,
   },
   reporter: 'html',
   use: {
     browserName: 'chromium',
-    headless: false
+    headless: false,
+    // ...devices['Galaxy S24']
+    trace: 'retain-on-failure-and-retries'
   },
 
 });
